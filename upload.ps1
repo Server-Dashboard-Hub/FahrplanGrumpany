@@ -14,6 +14,9 @@ if (-not (Test-Path '.git')) {
     git reset origin/main | Out-Null
 }
 
+# Der Bilder-Ordner im Projektstamm (Duplikat) gehoert nicht ins Repo
+git rm -r --cached -q --ignore-unmatch Bilder
+
 $bilderSchonImRepo = [bool](git ls-files 'public/Bilder' | Select-Object -First 1)
 
 if ($MitBilder -or -not $bilderSchonImRepo) {
