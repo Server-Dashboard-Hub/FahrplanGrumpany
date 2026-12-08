@@ -25,3 +25,6 @@ dist-ssr
 
 # Eigene Bildersammlung (zu gross, wird nicht gebraucht). Bilder fuer die Seite gehoeren nach public/Bilder.
 /Bilder
+
+# Sicherung
+favicon_eckig_backup.svg
