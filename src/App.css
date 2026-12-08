@@ -1,0 +1,606 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@600;700;800&family=Konkhmer+Sleokchher&family=Luckiest+Guy&family=Londrina+Solid:wght@400;900&family=League+Spartan:wght@600;700;800;900&family=Protest+Strike&family=Mountains+of+Christmas:wght@400;700&family=Patrick+Hand&family=Cause:wght@400;600;700&family=Outfit:wght@400;600;700;800;900&family=Risque&family=Jolly+Lodger&family=Metal+Mania&family=Nosifer&family=Dawning+of+a+New+Day&family=Press+Start+2P&family=Allura&family=Yatra+One&family=Dekko&family=Creepster&display=swap');
+
+:root {
+    --bg-page: #07080b; --panel-dark: #101218; --panel-border: #232834;
+    --pop-bg: rgba(13, 16, 25, 0.96);
+    --pop-card: rgba(255, 255, 255, 0.04);
+    --pop-purple: #7e22ce;
+
+    --c-mon: #7a2219; --c-tue: #d8731a; --c-wed: #d9a623; --c-thu: #4d8b42;
+    --c-fri: #4a72b8; --c-sat: #6b58a6; --c-sun: #853e60;
+}
+
+html, body { 
+    background-color: var(--bg-page); 
+    color: #f3f4f6; 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+    min-height: 100vh; 
+    margin: 0; 
+    padding: 0; 
+}
+
+/* Feste Layout-Breite: beim Zoomen wird nur vergrößert/verkleinert, nichts ordnet sich neu an */
+@media (min-width: 900px) {
+    html { overflow-x: auto; font-size: 18px; }
+    body { min-width: 1900px; overflow-x: visible; }
+    #mainBody { width: 1900px !important; max-width: 1900px !important; margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 899px) {
+    html, body { overflow-x: clip; max-width: 100vw; }
+}
+
+button, select, input[type="button"], input[type="submit"], [role="button"], a, .banner-item, .side-bar-vertical {
+    cursor: pointer !important;
+}
+
+.font-konkhmer { font-family: 'Konkhmer Sleokchher', cursive !important; }
+.font-landrina { font-family: 'Londrina Solid', cursive !important; }
+.font-spartan { font-family: 'League Spartan', sans-serif !important; }
+.font-cause { font-family: 'Cause', sans-serif !important; }
+
+.bg-day-0 { background: linear-gradient(145deg, #8a271c 0%, var(--c-mon) 100%); border-color: rgba(255, 255, 255, 0.15) !important; }
+.bg-day-1 { background: linear-gradient(145deg, #e67d20 0%, var(--c-tue) 100%); border-color: rgba(255, 255, 255, 0.15) !important; }
+.bg-day-2 { background: linear-gradient(145deg, #e6af2b 0%, var(--c-wed) 100%); border-color: rgba(255, 255, 255, 0.15) !important; }
+.bg-day-3 { background: linear-gradient(145deg, #559949 0%, var(--c-thu) 100%); border-color: rgba(255, 255, 255, 0.15) !important; }
+.bg-day-4 { background: linear-gradient(145deg, #547fcb 0%, var(--c-fri) 100%); border-color: rgba(255, 255, 255, 0.15) !important; }
+.bg-day-5 { background: linear-gradient(145deg, #7862bc 0%, var(--c-sat) 100%); border-color: rgba(255, 255, 255, 0.15) !important; }
+.bg-day-6 { background: linear-gradient(145deg, #96466e 0%, var(--c-sun) 100%); border-color: rgba(255, 255, 255, 0.15) !important; }
+
+.bg-frei-top { background: linear-gradient(145deg, #2d2d30 0%, #1f1f21 100%) !important; border-color: rgba(255, 255, 255, 0.1) !important; }
+.bg-frei-bottom-clean { background: transparent !important; border: none !important; box-shadow: none !important; outline: none !important; }
+
+.font-luckiest { font-family: 'Luckiest Guy', cursive !important; }
+.font-jost { font-family: 'Jost', sans-serif !important; }
+.side-bar-fixed-font { font-family: 'National Park', sans-serif !important; font-weight: 800 !important; font-size: 17px !important; }
+
+/* =========================================================
+   TAGESKACHELN (Standard)
+   ========================================================= */
+.day-block-top, .day-block-bottom {
+    box-sizing: border-box; width: 100%;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer !important; user-select: none; 
+    border-radius: 12px !important;
+    border-style: solid; border-width: 1.5px;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.day-block-top { height: 140px; min-height: 140px; max-height: 140px; overflow: visible; position: relative; } 
+.day-block-bottom { height: 82px; min-height: 82px; max-height: 82px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; font-weight: 400 !important; }
+
+.day-block-bottom *, .day-block-bottom .font-bold, .day-block-bottom .font-extrabold, .day-block-bottom .font-black {
+    font-weight: 400 !important;
+}
+
+.day-card-container { width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+
+.day-card-container:not(.is-frei-card):hover .day-block-top, 
+.day-card-container:not(.is-frei-card):hover .day-block-bottom { 
+    filter: brightness(1.15) saturate(1.1); 
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3); 
+    transform: translateY(-2px); 
+}
+
+.custom-date-size { font-size: 28px !important; line-height: 1.05; text-shadow: 0 2px 4px rgba(0,0,0,0.4); } 
+.custom-city-size { font-size: 22px !important; line-height: 1.25; padding-bottom: 2px; text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
+
+/* =========================================================
+   WOCHENTAG-HEADER (MO - SO)
+   ========================================================= */
+.weekday-header-box {
+    height: 28px !important; min-height: 28px !important; max-height: 28px !important;
+    display: flex; align-items: center; justify-content: center; position: relative;
+    border-radius: 8px !important; 
+    background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 100%) !important;
+    border: 1px solid rgba(255,255,255,0.15) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 6px rgba(0,0,0,0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transform: translateZ(0); /* WICHTIG für GitHub Pages */
+}
+
+.weekday-header-box.is-hidden {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    color: transparent !important;
+}
+
+/* =========================================================
+   LIQUID GLASS SYSTEM (GitHub Pages Safe)
+   ========================================================= */
+/* Äußere Karten (z.B. Monats-Container, KW-Container) */
+.liquid-glass-card {
+    background: linear-gradient(145deg, rgba(30, 35, 50, 0.45) 0%, rgba(13, 16, 25, 0.55) 100%) !important;
+    backdrop-filter: blur(16px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.4), 
+        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+    border-radius: 20px !important;
+    transform: translateZ(0); 
+}
+
+/* Innere Boxen (z.B. Tageszeilen, kleine Buttons) */
+.liquid-glass-inner {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    transform: translateZ(0);
+}
+
+/* =========================================================
+   NAVBAR (Oben schwebend)
+   ========================================================= */
+.liquid-glass-nav-rounded {
+    position: fixed !important;
+    top: 8px !important;
+    left: 8px !important;
+    right: 8px !important;
+    height: 56px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    z-index: 999999;
+    background: linear-gradient(180deg, rgba(22, 25, 36, 0.55) 0%, rgba(14, 16, 22, 0.5) 100%) !important;
+    backdrop-filter: blur(12px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.35),
+        0 1px 0 rgba(255, 255, 255, 0.18) inset !important;
+    border-radius: 22px !important;
+    transform: translateZ(0);
+}
+.liquid-glass-nav-rounded .liquid-glass-btn {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+}
+.liquid-glass-nav-rounded .liquid-glass-btn:hover {
+    background: rgba(126, 34, 206, 0.32) !important;
+    border-color: rgba(192, 132, 252, 0.7) !important;
+}
+
+.liquid-glass-nav {
+    background: rgba(13, 15, 20, 0.75) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4) !important;
+    transform: translateZ(0);
+}
+
+.liquid-glass-btn {
+    background: rgba(255, 255, 255, 0.04) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.1) !important;
+    transition: all 0.2s ease !important;
+    border-radius: 999px !important;
+    transform: translateZ(0);
+}
+.liquid-glass-btn:hover {
+    background: rgba(126, 34, 206, 0.2) !important;
+    border-color: rgba(168, 85, 247, 0.4) !important;
+    box-shadow: 0 0 12px rgba(126, 34, 206, 0.3), inset 0 1px 0 rgba(255,255,255,0.15) !important;
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   SIDEBARS & BANNERS
+   ========================================================= */
+.side-bar-vertical { 
+    cursor: pointer !important; transition: all 0.2s ease; user-select: none; 
+    width: 30px; min-width: 30px; height: 228px !important; min-height: 228px !important; max-height: 228px !important; 
+    border-radius: 8px !important; display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box;
+}
+.side-bar-vertical-active { 
+    background: rgba(255, 255, 255, 0.02) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    transform: translateZ(0);
+}
+.side-bar-vertical-active:hover { 
+    border-color: rgba(168, 85, 247, 0.5) !important; 
+    box-shadow: 0 0 18px rgba(126, 34, 206, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important; 
+    background: rgba(126, 34, 206, 0.18) !important; 
+    transform: scale(1.02); 
+}
+
+.banner-item {
+    height: 48px !important; min-height: 48px !important; max-height: 48px !important;
+    transition: filter 0.15s ease, transform 0.15s ease; cursor: pointer !important;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.2); 
+    border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translateZ(0);
+}
+.banner-item:hover { filter: brightness(1.2); transform: scale(1.005); }
+.banner-spacer { height: 48px !important; min-height: 48px !important; max-height: 48px !important; margin: 0 !important; }
+
+/* =========================================================
+   MONATS-HEADER & BILDER
+   ========================================================= */
+.month-image-fixed-container {
+    width: 100%; height: 320px; min-height: 320px; max-height: 320px;
+    background-color: transparent; border-radius: 18px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    box-shadow: none; position: relative;
+}
+@media (max-width: 640px) {
+    .month-image-fixed-container { height: 240px; min-height: 240px; max-height: 240px; }
+}
+.month-image-fixed-container img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+
+.month-bg-fade {
+    mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+
+/* =========================================================
+   POPUPS
+   ========================================================= */
+.eurovision-popup { 
+    background: rgba(13, 16, 25, 0.92) !important; 
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    color: #f3f4f6 !important; 
+    border: 1px solid rgba(255, 255, 255, 0.1) !important; 
+    border-radius: 20px !important; 
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75) !important; 
+    animation: popupScaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transform: translateZ(0);
+}
+@keyframes popupScaleIn {
+    0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.eurovision-popup input, .eurovision-popup select, .eurovision-popup textarea { 
+    background: rgba(255, 255, 255, 0.04) !important; 
+    border: 1px solid rgba(255, 255, 255, 0.08) !important; 
+    color: #ffffff !important; 
+    border-radius: 10px !important; 
+    transition: all 0.2s ease !important;
+}
+.eurovision-popup input:focus, .eurovision-popup select:focus, .eurovision-popup textarea:focus {
+    border-color: #a855f7 !important;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.25) !important;
+    outline: none !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+}
+
+input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; }
+
+.btn-pop-purple { background: linear-gradient(135deg, #7e22ce 0%, #581c87 100%) !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; color: #ffffff !important; font-family: 'Outfit', sans-serif !important; font-weight: 700 !important; border-radius: 999px !important; transition: all 0.2s ease !important; cursor: pointer !important; box-shadow: 0 4px 12px rgba(126, 34, 206, 0.35); }
+.btn-pop-purple:hover { transform: translateY(-1px) scale(1.02) !important; box-shadow: 0 6px 20px rgba(126, 34, 206, 0.5) !important; background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%) !important; }
+
+.btn-pop-ghost { background: rgba(255, 255, 255, 0.03) !important; border: 1px solid rgba(255, 255, 255, 0.08) !important; color: #d1d5db !important; border-radius: 999px !important; transition: all 0.2s ease !important; cursor: pointer !important; }
+.btn-pop-ghost:hover { color: #ffffff !important; border-color: rgba(255, 255, 255, 0.2) !important; background: rgba(255, 255, 255, 0.07) !important; }
+
+/* =========================================================
+   STICKER SYSTEM
+   ========================================================= */
+#stickersLayer { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 40; }
+body:not(.deco-mode-active) #stickersLayer { pointer-events: none !important; }
+body:not(.deco-mode-active) .free-sticker { pointer-events: none !important; }
+
+.free-sticker { position: absolute; user-select: none; cursor: default; z-index: 45; transition: outline 0.15s ease, box-shadow 0.15s ease; }
+.deco-mode-active .free-sticker { cursor: grab; outline: 2px dashed rgba(126, 34, 206, 0.7); background: rgba(126, 34, 206, 0.06); pointer-events: auto !important; }
+.deco-mode-active .free-sticker:active { cursor: grabbing; }
+.free-sticker .sticker-controls { display: none; position: absolute; bottom: 100%; left: 0; padding-bottom: 8px; z-index: 60; }
+.deco-mode-active .free-sticker:hover .sticker-controls { display: block; }
+
+.merge-mode-active .free-sticker { cursor: pointer !important; outline: 3px solid rgba(255, 255, 255, 0.3) !important; border-radius: 8px; pointer-events: auto !important; }
+.merge-mode-active .free-sticker.is-selected-for-merge { outline: 4px solid #ffffff !important; box-shadow: 0 0 20px rgba(255, 255, 255, 0.8) !important; background: rgba(255, 255, 255, 0.12); }
+
+.merged-gif-container { display: flex; width: 100%; height: auto; }
+
+/* =========================================================
+   SPEZIELLE TAGE (Convoy, Freitag 13., ETS-Jahrestag)
+   ========================================================= */
+.day-card-container.is-convoy-card .day-block-top {
+    outline: 2px solid rgba(244, 114, 182, 0.85);
+    outline-offset: -1px;
+    animation: convoy-pulse-pink 2.2s ease-in-out infinite;
+}
+.day-card-container.is-convoy-card .day-block-bottom {
+    outline: 2px solid rgba(244, 114, 182, 0.7);
+    outline-offset: -1px;
+    animation: convoy-pulse-pink-bottom 2.2s ease-in-out infinite;
+}
+@keyframes convoy-pulse-pink {
+    0%, 100% { box-shadow: 0 0 12px rgba(244,114,182,0.4), 0 6px 18px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.22); }
+    50% { box-shadow: 0 0 32px rgba(244,114,182,0.95), 0 6px 18px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.35); }
+}
+@keyframes convoy-pulse-pink-bottom {
+    0%, 100% { box-shadow: 0 0 8px rgba(244,114,182,0.3), 0 6px 18px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.22); }
+    50% { box-shadow: 0 0 22px rgba(244,114,182,0.75), 0 6px 18px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.32); }
+}
+
+.day-card-container.is-friday13 .day-block-top {
+    background: linear-gradient(145deg, #3a0a00 0%, #310800 60%, #1c0400 100%) !important;
+    border-color: rgba(180, 30, 0, 0.6) !important;
+    border-width: 2px !important;
+    box-shadow: inset 0 0 24px rgba(0,0,0,0.75), 0 0 22px rgba(180,30,0,0.4) !important;
+}
+.day-card-container.is-friday13 .day-block-bottom {
+    background: linear-gradient(145deg, #2a0700 0%, #1c0400 100%) !important;
+    border-color: rgba(180, 30, 0, 0.4) !important;
+}
+.friday13-text {
+    font-family: 'Nosifer', cursive !important;
+    color: #0a0a0a !important;
+    text-shadow: 0 0 8px rgba(140, 0, 0, 0.95), 0 2px 6px rgba(0,0,0,0.9);
+    letter-spacing: 1px;
+}
+
+.day-card-container.is-ets-anniversary .day-block-top {
+    background: linear-gradient(145deg, #1e3a8a 0%, #3730a3 55%, #6d28d9 100%) !important;
+    border-color: #fbbf24 !important;
+    border-width: 2px !important;
+    animation: ets-glow 3s ease-in-out infinite;
+}
+.day-card-container.is-ets-anniversary .day-block-bottom {
+    background: linear-gradient(145deg, #3730a3 0%, #6d28d9 100%) !important;
+    border-color: #fbbf24 !important;
+    border-width: 2px !important;
+}
+@keyframes ets-glow {
+    0%, 100% { box-shadow: inset 0 0 30px rgba(251, 191, 36, 0.35), 0 0 22px rgba(251, 191, 36, 0.45), 0 6px 18px rgba(0,0,0,0.55); }
+    50% { box-shadow: inset 0 0 40px rgba(251, 191, 36, 0.55), 0 0 38px rgba(251, 191, 36, 0.8), 0 6px 18px rgba(0,0,0,0.55); }
+}
+.ets-anniversary-text {
+    font-family: 'Yatra One', cursive !important;
+    color: #fde68a !important;
+    text-shadow: 0 0 10px rgba(251,191,36,0.95), 0 2px 6px rgba(0,0,0,0.85);
+}
+
+.double-route-block {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    justify-content: stretch;
+}
+.double-route-half {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2px 0;
+}
+.double-route-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.35) 50%, transparent 100%);
+    margin: 1px 8px;
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   STUNDENPLANER
+   ========================================================= */
+.stunden-bubble {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+    border: 1px solid rgba(168, 85, 247, 0.35) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.15) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transform: translateZ(0);
+}
+.stunden-bubble:hover {
+    background: rgba(168, 85, 247, 0.18) !important;
+    border-color: rgba(168, 85, 247, 0.6) !important;
+    box-shadow: 0 0 14px rgba(168, 85, 247, 0.4), inset 0 1px 0 rgba(255,255,255,0.14) !important;
+}
+.stunden-bubble.stunden-bubble-empty {
+    background: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    box-shadow: none !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: #6b7280 !important;
+}
+.stunden-bubble.stunden-bubble-empty:hover {
+    background: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    box-shadow: none !important;
+}
+
+/* =========================================================
+   JAHRESPLANER (Frei/X Bubbles) — Deutlicher Kontrast
+   ========================================================= */
+
+/* Normale Arbeitstage / Fahrt-Tage (Liquid Glass) */
+.planer-normal-bubble {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.15) !important;
+    color: #ffffff !important;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transform: translateZ(0);
+}
+.planer-normal-bubble:hover {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%) !important;
+    border-color: rgba(168, 85, 247, 0.6) !important;
+}
+
+/* FREI (Dunkel, kein Blur, ausgegraut) */
+.planer-frei-bubble {
+    background: rgba(0, 0, 0, 0.45) !important;
+    border: 1px dashed rgba(255, 255, 255, 0.15) !important;
+    box-shadow: none !important;
+    color: #9ca3af !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+.planer-frei-bubble:hover {
+    background: rgba(0, 0, 0, 0.6) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    color: #d1d5db !important;
+}
+
+/* X (Dunkles Orange/Braun) */
+.planer-x-bubble {
+    background: rgba(120, 53, 15, 0.4) !important; /* Dunkles Amber */
+    border: 1px solid rgba(251, 146, 60, 0.3) !important;
+    box-shadow: none !important;
+    color: #fdba74 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+.planer-x-bubble:hover {
+    background: rgba(120, 53, 15, 0.6) !important;
+    border-color: rgba(251, 146, 60, 0.6) !important;
+    color: #ffffff !important;
+}
+
+/* =========================================================
+   MULTI-SELECT & ANIMATIONEN
+   ========================================================= */
+.multi-select-active .day-card-container { cursor: crosshair !important; }
+.multi-select-active .day-card-container.is-multi-selected .day-block-top,
+.multi-select-active .day-card-container.is-multi-selected .day-block-bottom {
+    outline: 3px solid #22c55e !important;
+    outline-offset: -2px;
+    filter: brightness(1.3) saturate(1.3);
+}
+
+@keyframes fadeInSoft {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-soft {
+    animation: fadeInSoft 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes scaleInSoft {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+.animate-scale-in-soft {
+    animation: scaleInSoft 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes shineSweep {
+    0% { transform: translateX(-100%) skewX(-15deg); }
+    100% { transform: translateX(200%) skewX(-15deg); }
+}
+.hover-shine { position: relative; overflow: hidden; }
+.hover-shine::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.12) 50%, transparent 100%);
+    transform: translateX(-100%) skewX(-15deg);
+    transition: none;
+    pointer-events: none;
+}
+.hover-shine:hover::before {
+    animation: shineSweep 0.8s ease-out;
+}
+
+
+
+@keyframes navSlideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.nav-enter-anim {
+    animation: navSlideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* =========================================================
+   UTILS
+   ========================================================= */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #07080b; }
+::-webkit-scrollbar-thumb { background: #232834; border-radius: 4px; }
+
+/* =========================================================
+   RADIO PLAYER (clean liquid glass, performance-friendly)
+   ========================================================= */
+.radio-clean-panel {
+    background: rgba(16, 18, 26, 0.82) !important;
+    backdrop-filter: blur(12px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    transform: translateZ(0);
+}
+
+/* Blinkender Live-Punkt (leichtgewichtig, nur opacity) */
+@keyframes radio-live-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+.radio-live-dot {
+    animation: radio-live-blink 1.4s ease-in-out infinite;
+    box-shadow: 0 0 6px rgba(239, 68, 68, 0.8);
+}
+
+/* Volume Slider (groß & gut greifbar) */
+.radio-volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 24px;
+    outline: none;
+}
+.radio-volume-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    background: transparent;
+}
+.radio-volume-slider::-moz-range-track {
+    height: 6px;
+    background: transparent;
+}
+.radio-volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #f3f4f6;
+    border: 2px solid rgba(168, 85, 247, 1);
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+    margin-top: -6px;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+}
+.radio-volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+.radio-volume-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #f3f4f6;
+    border: 2px solid rgba(168, 85, 247, 1);
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+}
+.radio-volume-slider::-moz-range-thumb:hover {
+    transform: scale(1.15);
+}
