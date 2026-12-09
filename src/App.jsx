@@ -1107,8 +1107,8 @@ useEffect(() => {
     const [previewDayData, setPreviewDayData] = useState(null);
 
     const [badgeImages, setBadgeImages] = useState({
-        badge1: localStorage.getItem("grumpany_badge1") || "/Bilder/badge1.png",
-        badge2: localStorage.getItem("grumpany_badge2") || "/Bilder/badge2.png"
+        badge1: localStorage.getItem("grumpany_badge1") || "/Bilder/badge_t_white.png",
+        badge2: localStorage.getItem("grumpany_badge2") || "/Bilder/badge_p_white.png"
     });
     const [showBadgeManager, setShowBadgeManager] = useState(false);
 
@@ -1376,6 +1376,43 @@ useEffect(() => {
         startFirebaseApp();
         return () => clearTimeout(safetyTimeout);
     }, []);
+
+    // 🔄 Einmalige Badge-Umstellung (neue Badges mit weisser Schrift): ersetzt die alten Badges in allen Tagen
+    useEffect(() => {
+        if (!dbRef || !currentUser) return;
+        const NEW_T = "/Bilder/badge_t_white.png";
+        const NEW_P = "/Bilder/badge_p_white.png";
+        dbRef.ref("fahrplanData/badgeMigration").once("value").then((flagSnap) => {
+            if (flagSnap.val() === "white-v1") return null;
+            return dbRef.ref("fahrplanData/badgeImages").once("value").then((bSnap) => {
+                const cur = bSnap.val() || {};
+                const map = {};
+                [cur.badge1, "/Bilder/badge1.png"].forEach(v => { if (v) map[v] = NEW_T; });
+                [cur.badge2, "/Bilder/badge2.png"].forEach(v => { if (v) map[v] = NEW_P; });
+                return Promise.all([
+                    dbRef.ref("fahrplanData/store").once("value"),
+                    dbRef.ref("fahrplanData/dayOverrides").once("value")
+                ]).then(([storeSnap, ovSnap]) => {
+                    const updates = {};
+                    const walk = (node, path) => {
+                        if (!node || typeof node !== 'object') return;
+                        Object.keys(node).forEach(k => {
+                            const v = node[k];
+                            if (k === 'dayHeaderImage' && typeof v === 'string' && map[v]) updates[`${path}/${k}`] = map[v];
+                            else if (v && typeof v === 'object') walk(v, `${path}/${k}`);
+                        });
+                    };
+                    walk(storeSnap.val(), "store");
+                    walk(ovSnap.val(), "dayOverrides");
+                    updates["badgeImages"] = { badge1: NEW_T, badge2: NEW_P };
+                    updates["badgeMigration"] = "white-v1";
+                    return dbRef.ref("fahrplanData").update(updates);
+                });
+            });
+        }).then(() => {
+            try { localStorage.removeItem("grumpany_badge1"); localStorage.removeItem("grumpany_badge2"); } catch (e) {}
+        }).catch(err => console.error("Badge-Migration Fehler:", err));
+    }, [dbRef, currentUser]);
 
     // 🔄 Auto-Migration für Mjoelnir
     useEffect(() => {
