@@ -23,6 +23,8 @@ if ($MitBilder -or -not $bilderSchonImRepo) {
     git add .
 } else {
     git add . ':(exclude)public/Bilder'
+    # Nur NEUE Bilder mitschicken (bereits hochgeladene bleiben unangetastet)
+    git ls-files --others --exclude-standard 'public/Bilder' | ForEach-Object { git add -- $_ }
 }
 
 git commit -m 'Auto-Update'
